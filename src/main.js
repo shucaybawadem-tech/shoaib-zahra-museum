@@ -5,7 +5,7 @@ import '@fontsource/instrument-serif/latin-400-italic.css';
 import '@fontsource/figtree/latin-400.css';
 import '@fontsource/figtree/latin-600.css';
 import './style.css';
-import { NAMES, TEXT } from './config.js';
+import { NAMES, TEXT, TELL } from './config.js';
 import { createMuseum, SCREEN } from './museum.js';
 import { loadCharacters, createRingBox } from './characters.js';
 import { ProposalScreen } from './proposal.js';
@@ -44,7 +44,7 @@ async function boot() {
     onYes: () => {
       $('answers').hidden = true; $('live').textContent = `${TEXT.finalTitle} ${TEXT.finalNames}. ${TEXT.finalLine}`;
       if (rig.mode === 'explore') rig.inspect(screenFocus());
-      story.celebrate({ confetti: hearts, cinematic: rig.mode === 'cinematic', onDone: () => $('replay').hidden = false });
+      story.celebrate({ confetti: hearts, cinematic: rig.mode === 'cinematic', onDone: () => { $('replay').hidden = false; $('tell').hidden = false; gsap.fromTo('#tell', { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: 0.7, ease: 'back.out(2)' }); } });
     },
   });
   story = new Story({ shoaib, zahra, ring, screen, rig, lights: museum.lights });
@@ -55,6 +55,9 @@ async function boot() {
   const resize = () => { const w = stage.clientWidth, h = stage.clientHeight; renderer.setSize(w, h); rig.resize(w, h); };
   new ResizeObserver(resize).observe(stage); resize();
 
+  $('tell').textContent = TELL.button;
+  $('tell').href = `https://wa.me/${String(TELL.number).replace(/\D/g, '')}?text=${encodeURIComponent(TELL.message)}`;
+
   /* ---------- modes ---------- */
   const setMode = (m) => {
     for (const b of bar.querySelectorAll('[data-mode]')) b.setAttribute('aria-pressed', String(b.dataset.mode === m));
@@ -62,7 +65,7 @@ async function boot() {
   };
   const showHint = (text, top = false) => { hint.textContent = text; hint.classList.toggle('top', top); gsap.killTweensOf(hint); gsap.fromTo(hint, { autoAlpha: 0, y: 8 }, { autoAlpha: 1, y: 0, duration: 0.5 }); gsap.to(hint, { autoAlpha: 0, duration: 0.8, delay: 6 }); };
   const begin = () => {
-    rig.toCinematic(); setMode('cinematic'); $('replay').hidden = true; $('answers').hidden = true;
+    rig.toCinematic(); setMode('cinematic'); $('replay').hidden = true; $('tell').hidden = true; $('answers').hidden = true;
     gsap.killTweensOf(hint); gsap.set(hint, { autoAlpha: 0 });
     story.play({ onAsk: () => { $('answers').hidden = false; }, onScreen: () => { if (rig.mode === 'cinematic' && screen.clicks === 0 && !screen.answered) showHint('Tap your answer on the screen', true); } });
   };

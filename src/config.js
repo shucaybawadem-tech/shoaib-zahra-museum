@@ -47,3 +47,14 @@ export const LOOK = {
   shoaib: { skin: '#ecc8ae', hair: '#2a1c16', brow: '#2a1c16', cloth_trousers: '#6484ad', cloth_shoes: '#f3f1ec' },
   zahra: { skin: '#f3d0b8', hair: '#3a2119', brow: '#3a2119', cloth_dress: '#d58f98', cloth_shoes: '#f4ece6' },
 };
+
+/*
+  THE BUTTON THAT APPEARS AFTER SHE PRESSES YES.
+  number: your WhatsApp number with country code, digits only.
+  Leave it empty ('') and she picks your chat herself, so no number is public.
+*/
+export const TELL = {
+  number: '2520702184369',
+  button: 'Tell Shoaib ❤️',
+  message: 'I said YES! ❤️',
+};
